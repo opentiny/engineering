@@ -6,6 +6,7 @@
 
 当前能力：
 
+- [按时间、分组和仓库统计开发人员检视意见](docs/review-statistics.md)
 - 为尚未在 npm 注册表中创建的包发布初始占位版本
 - 发现 npm 包并生成 Trusted Publisher 增量配置计划
 
