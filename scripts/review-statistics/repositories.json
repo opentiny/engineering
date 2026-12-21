@@ -1,0 +1,80 @@
+{
+  "organization": "opentiny",
+  "groups": {
+    "genui": [
+      "genui-sdk",
+      "genui-sdk-demos",
+      "tiny-agent",
+      "tiny-proto"
+    ],
+    "web-agent": [
+      "web-agent",
+      "webmcp-sdk",
+      "console-poc",
+      "mcp",
+      "poc-ai-agent",
+      "web-agent-enterprise"
+    ],
+    "opentiny": [
+      "ai-vue",
+      "agent-skills",
+      "community-resources",
+      "docs",
+      "opentiny.design",
+      "playground",
+      "tiny-ng",
+      "engineering",
+      "eslint-config",
+      "statistic-dashboard",
+      "article-pipeline",
+      "tiny-cli",
+      "tiny-cli-extensions",
+      "wechat-robot"
+    ],
+    "tiny-vue": [
+      "icons",
+      "mini-tiny-vue",
+      "theme-design",
+      "tiny-vue",
+      "tiny-vue-mcp",
+      "tiny-vue-mobile",
+      "tiny-vue-nuxt",
+      "tiny-vue-playground",
+      "tiny-vue-renderless",
+      "tiny-vue-saas-web-doc",
+      "tiny-vue-template",
+      "tiny-vue-theme",
+      "tiny-vue-web-doc",
+      "tiny-vue-web-doc-mobile",
+      "tiny-vue-card-cli",
+      "tiny-vue-next",
+      "tiny-tiptap",
+      "unplugin-tiny-vue",
+      "vue-vite-import",
+      "tiny-pro",
+      "cross-framework",
+      "cross-framework-component",
+      "dtt-cfc",
+      "tiny-charts",
+      "tiny-search-box",
+      "quill-header-list",
+      "quill-toolbar-tip",
+      "tiny-editor",
+      "tiny-robot",
+      "browser-require"
+    ],
+    "tiny-engine": [
+      "tiny-engine",
+      "tiny-engine-backend-java",
+      "tiny-engine-data-center",
+      "tiny-engine-extensions",
+      "tiny-engine-generate-preview",
+      "tiny-engine-webservice",
+      "tiny-schema-renderer",
+      "lowcode-designer-for-harmony",
+      "tiny-engine-demo",
+      "tiny-engine-webservice-java"
+    ]
+  },
+  "exclude": []
+}

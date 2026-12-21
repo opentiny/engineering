@@ -1,0 +1,60 @@
+name: OpenTiny 检视意见统计
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: 起始日期 YYYY-MM-DD（默认今年 1 月 1 日，北京时间）
+        type: string
+      end_date:
+        description: 结束日期 YYYY-MM-DD（默认今天，含当天）
+        type: string
+      scope:
+        description: 仓库分组
+        type: choice
+        default: all
+        options: [all, genui, web-agent, opentiny, tiny-vue, tiny-engine]
+      repositories:
+        description: 指定仓库名，英文逗号分隔，优先于分组
+        type: string
+      exclude_bots:
+        description: 排除机器人
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  statistics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 24
+
+      - run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Collect review statistics
+        env:
+          START_DATE: ${{ inputs.start_date }}
+          END_DATE: ${{ inputs.end_date }}
+          SCOPE: ${{ inputs.scope }}
+          REPOSITORIES: ${{ inputs.repositories }}
+          EXCLUDE_BOTS: ${{ inputs.exclude_bots }}
+          GITHUB_TOKEN: ${{ secrets.REVIEW_TOKEN || github.token }}
+        run: npm run review:stats
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: review-statistics
+          path: tmp/review-statistics/
+          if-no-files-found: warn
+          retention-days: 30

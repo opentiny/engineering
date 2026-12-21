@@ -8,10 +8,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "lint": "for file in scripts/npm/*.mjs test/*.test.mjs; do node --check \"$file\" || exit 1; done",
-    "test": "node --test"
+    "lint": "for file in scripts/*/*.mjs test/*.test.mjs; do node --check \"$file\" || exit 1; done",
+    "test": "node --test",
+    "review:stats": "node scripts/review-statistics/index.mjs"
   },
   "dependencies": {
+    "exceljs": "4.4.0",
     "fast-glob": "3.3.3",
     "yaml": "2.9.0"
   }

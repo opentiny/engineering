@@ -6,6 +6,7 @@ Shared engineering infrastructure for OpenTiny projects: automation, workflows, 
 
 Current capabilities:
 
+- [Pull request review comment statistics](docs/review-statistics.md)
 - npm package bootstrap for packages that do not yet exist in the registry
 - npm Trusted Publisher discovery and incremental planning
 
